@@ -115,7 +115,7 @@ h1 { font-size: clamp(2.6rem, 6.2vw, 5.2rem); line-height: 1.06; font-weight: 90
 h1 span { display: block; margin-top: .22em; font-size: .6em; color: var(--wood-dark); text-shadow: none; letter-spacing: -.022em; }
 .intro { margin-top: 20px; max-width: 33ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.125rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero-multiplayer { margin-top: 16px; }
+.hero-multiplayer { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 1ch; min-height: 44px; padding: 7px 15px; border: 2px solid; box-shadow: 0 3px 0 var(--button-edge); border-radius: 3px; font-weight: 730; text-decoration: none; transition: background-color .15s, translate .15s; }
 .button:hover { translate: 0 -2px; }
 .button:active { translate: 0 2px; }
@@ -186,6 +186,21 @@ button.sample-link:disabled { color: var(--muted); text-decoration: none; }
 .multiplayer-note h4 { margin-top: 0; }
 .multiplayer-note p { margin-top: 6px; color: var(--muted); font-size: .94rem; }
 .multiplayer-shot { display: inline-block; margin-top: 12px; }
+.submission-steps { display: grid; gap: 14px; }
+.submission-steps > article { min-width: 0; }
+.submission-steps p { margin-top: 9px; color: var(--muted); }
+.submission-package { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 22px; align-items: start; margin-top: 14px; }
+.submission-package figure { min-width: 0; }
+.submission-package figcaption, .submission-example summary { color: var(--wood-dark); font-weight: 720; }
+.submission-package dl, .submission-package dd { margin: 0; }
+.submission-package dt { color: var(--wood-dark); font-weight: 730; }
+.submission-package dt:not(:first-child) { margin-top: 9px; }
+.submission-package dd { color: var(--muted); }
+.submission pre { max-width: 100%; overflow: auto; margin: 7px 0 0; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); font-size: .8rem; }
+.submission-example { margin-top: 14px; }
+.submission-example summary { width: fit-content; cursor: pointer; }
+.submission-mail { border-left: 5px solid var(--grass); }
+.submission-mail a { color: var(--grass-dark); font-weight: 720; text-underline-offset: 3px; }
 .footer { border-top: 2px solid var(--line); background: #efe8d9; color: var(--muted); font-size: .86rem; }
 .footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding-block: 19px; }
 .footer-inner span { font-weight: 800; margin-right: auto; }
@@ -222,10 +237,11 @@ button.sample-link:disabled { color: var(--muted); text-decoration: none; }
   .brand { font-size: .82rem; gap: 5px; }
   .brand img { width: 26px; height: 26px; }
   .topbar nav a { font-size: .78rem; padding-inline: 4px; }
-  .platforms, .installation, .guide { grid-template-columns: 1fr; }
+  .platforms, .installation, .guide, .submission-package { grid-template-columns: 1fr; }
   .section { margin-bottom: 34px; }
   .hero { padding-block: 29px 34px; }
   .footer-inner span { flex: 0 0 100%; }
+  #submit-mod { scroll-margin-top: 144px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }

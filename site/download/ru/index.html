@@ -57,6 +57,7 @@
         </div>
         <div class="hero-multiplayer">
           <a class="button secondary" href="#multiplayer">Мультиплеер <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#submit-mod">Предложить мод <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art" data-carousel role="region" aria-label="Снимки экрана игры" aria-roledescription="карусель">
@@ -258,6 +259,57 @@
         </aside>
         <button class="sample-link multiplayer-shot" type="button" data-screenshot="../assets/features/multiplayer.webp" disabled aria-haspopup="dialog" aria-controls="preview">Посмотреть экран выбора мира</button>
       </article>
+    </section>
+
+    <section class="wrap section submission" id="submit-mod" aria-labelledby="submit-mod-title">
+      <div class="section-head"><h2 id="submit-mod-title">Предложить мод</h2></div>
+      <p class="section-intro">Чтобы игроки могли найти ваш мод в каталоге SuAPI, упакуйте его, опубликуйте релиз и отправьте ссылку на него по электронной почте.</p>
+      <div class="submission-steps">
+        <article class="install">
+          <h3>Подготовьте открытый релиз</h3>
+          <p>Опубликуйте релиз в общедоступном репозитории и прикрепите файл <code>.scmod</code>. Подойдут GitHub, Gitee, CNB и другие платформы. Репозиторий, страница релиза и скачивание файла должны быть доступны без входа в аккаунт. Максимальный размер пакета — 30 МБ (30 000 000 байт).</p>
+          <p>Тег релиза должен точно совпадать с целевой версией SuAPI. Например, для <code>0.2.1.2</code> укажите тег <code>0.2.1.2</code> без префикса <code>v</code>. Эту же версию укажите в поле <code>APIVersion</code> пакета. Поле <code>Version</code> обозначает версию вашего мода и может отличаться.</p>
+        </article>
+        <article class="install">
+          <h3>Проверьте структуру пакета .scmod</h3>
+          <p>Создайте ZIP-архив с расширением <code>.scmod</code>. Указанные ниже файлы и папки должны находиться в корне архива. Не помещайте их в дополнительную папку. Для разделения путей в ZIP используйте <code>/</code>.</p>
+          <div class="submission-package">
+            <figure>
+              <figcaption>Пример структуры</figcaption>
+              <pre><code>ExampleMod.scmod
+├── ModInfo.xml
+├── icon.png
+├── Lib/
+│   └── ExampleMod.dll
+└── Content/</code></pre>
+            </figure>
+            <dl>
+              <dt><code>ModInfo.xml</code></dt><dd>Обязательный файл в корне архива. <code>Identifier</code> — уникальный идентификатор мода. Он должен совпадать с именем основной DLL без расширения. Поля <code>Version</code> и <code>APIVersion</code> указываются непосредственно внутри <code>&lt;ModInfo&gt;</code>, без <code>&lt;ModVersion&gt;</code>. Для отображаемого названия используйте <code>LocalizedName</code>, а для загрузки по короткому коду — <code>ShortCode</code>.</dd>
+              <dt><code>icon.png</code></dt><dd>Необязательный PNG в корне архива. Ширина и высота — не более 128 пикселей, размер файла — не более 32 КиБ. Если файла нет, используется значок по умолчанию.</dd>
+              <dt><code>Lib/</code></dt><dd>Поместите основную сборку в <code>Lib/&lt;Identifier&gt;.dll</code>, а прилагаемые DLL зависимостей — непосредственно в <code>Lib/</code>. Установите <code>IsMergeLib=true</code>. Не создавайте подпапки для отдельных платформ и не включайте DLL самой игры.</dd>
+              <dt><code>Content/</code></dt><dd>Здесь хранятся ресурсы мода: текстуры, модели, XML интерфейса и другие файлы. Сохраняйте структуру подпапок ресурсов и задайте <code>Content</code> в поле <code>Asset/ContentRoot</code>. Если у мода нет ресурсов, папку можно оставить пустой.</dd>
+            </dl>
+          </div>
+          <details class="submission-example">
+            <summary>Посмотреть пример ModInfo.xml</summary>
+            <pre><code>&lt;Mod&gt;
+  &lt;ModInfo&gt;
+    &lt;Identifier&gt;ExampleMod&lt;/Identifier&gt;
+    &lt;Version&gt;1.0.0&lt;/Version&gt;
+    &lt;APIVersion&gt;0.2.1.2&lt;/APIVersion&gt;
+    &lt;IsMergeLib&gt;true&lt;/IsMergeLib&gt;
+    &lt;Asset&gt;
+      &lt;ContentRoot&gt;Content&lt;/ContentRoot&gt;
+    &lt;/Asset&gt;
+  &lt;/ModInfo&gt;
+&lt;/Mod&gt;</code></pre>
+          </details>
+        </article>
+        <article class="install submission-mail">
+          <h3>Отправьте ссылку на релиз по почте</h3>
+          <p>Ссылку на страницу открытого релиза можно отправить на <a href="mailto:fidax@qq.com">fidax@qq.com</a>. Укажите также название мода и целевую версию SuAPI, чтобы упростить проверку. После одобрения мод появится в игровом каталоге.</p>
+        </article>
+      </div>
     </section>
   </main>
 

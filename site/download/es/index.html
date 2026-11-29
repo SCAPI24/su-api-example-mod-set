@@ -57,6 +57,7 @@
         </div>
         <div class="hero-multiplayer">
           <a class="button secondary" href="#multiplayer">Multijugador <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#submit-mod">Enviar un mod <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art" data-carousel role="region" aria-label="Capturas del juego" aria-roledescription="carrusel">
@@ -258,6 +259,57 @@
         </aside>
         <button class="sample-link multiplayer-shot" type="button" data-screenshot="../assets/features/multiplayer.webp" disabled aria-haspopup="dialog" aria-controls="preview">Ver la pantalla de selección de mundos</button>
       </article>
+    </section>
+
+    <section class="wrap section submission" id="submit-mod" aria-labelledby="submit-mod-title">
+      <div class="section-head"><h2 id="submit-mod-title">Enviar un mod</h2></div>
+      <p class="section-intro">Para que los jugadores encuentren tu mod en el catálogo de SuAPI, prepara el paquete, publica una versión y envía el enlace por correo electrónico.</p>
+      <div class="submission-steps">
+        <article class="install">
+          <h3>Prepara una publicación pública</h3>
+          <p>Crea una publicación en un repositorio público y adjunta el archivo <code>.scmod</code>. Puedes usar GitHub, Gitee, CNB u otra plataforma. El repositorio, la publicación y la descarga deben ser accesibles sin iniciar sesión. El límite por paquete es de 30 MB (30 000 000 bytes).</p>
+          <p>La etiqueta de la publicación debe coincidir exactamente con la versión de SuAPI de destino. Por ejemplo, para <code>0.2.1.2</code>, usa <code>0.2.1.2</code> sin el prefijo <code>v</code>. Indica esa misma versión en <code>APIVersion</code>. <code>Version</code> es la versión de tu mod y puede ser distinta.</p>
+        </article>
+        <article class="install">
+          <h3>Comprueba la estructura del paquete .scmod</h3>
+          <p>Crea un archivo ZIP con la extensión <code>.scmod</code>. Los elementos del ejemplo deben estar en la raíz del archivo, sin una carpeta adicional que los contenga. Usa <code>/</code> como separador de rutas en el ZIP.</p>
+          <div class="submission-package">
+            <figure>
+              <figcaption>Estructura de ejemplo</figcaption>
+              <pre><code>ExampleMod.scmod
+├── ModInfo.xml
+├── icon.png
+├── Lib/
+│   └── ExampleMod.dll
+└── Content/</code></pre>
+            </figure>
+            <dl>
+              <dt><code>ModInfo.xml</code></dt><dd>Archivo obligatorio en la raíz. <code>Identifier</code> es el identificador único del mod y debe coincidir con el nombre de la DLL principal sin la extensión. Escribe <code>Version</code> y <code>APIVersion</code> directamente dentro de <code>&lt;ModInfo&gt;</code>, sin usar <code>&lt;ModVersion&gt;</code>. Usa <code>LocalizedName</code> para los nombres visibles y <code>ShortCode</code> para permitir la descarga mediante un código corto.</dd>
+              <dt><code>icon.png</code></dt><dd>PNG opcional en la raíz. El ancho y el alto no deben superar los 128 píxeles y el archivo no debe pesar más de 32 KiB. Si no lo incluyes, se muestra el icono predeterminado.</dd>
+              <dt><code>Lib/</code></dt><dd>Coloca el ensamblado principal en <code>Lib/&lt;Identifier&gt;.dll</code> y las DLL de dependencias que incluyas directamente en <code>Lib/</code>. Establece <code>IsMergeLib=true</code>. No uses subcarpetas por plataforma ni incluyas las DLL del juego.</dd>
+              <dt><code>Content/</code></dt><dd>Guarda aquí los recursos del mod, como texturas, modelos y archivos XML de la interfaz. Conserva las subcarpetas que necesiten y establece <code>Asset/ContentRoot</code> en <code>Content</code>. Si el mod no tiene recursos, puedes dejarla vacía.</dd>
+            </dl>
+          </div>
+          <details class="submission-example">
+            <summary>Ver un ejemplo de ModInfo.xml</summary>
+            <pre><code>&lt;Mod&gt;
+  &lt;ModInfo&gt;
+    &lt;Identifier&gt;ExampleMod&lt;/Identifier&gt;
+    &lt;Version&gt;1.0.0&lt;/Version&gt;
+    &lt;APIVersion&gt;0.2.1.2&lt;/APIVersion&gt;
+    &lt;IsMergeLib&gt;true&lt;/IsMergeLib&gt;
+    &lt;Asset&gt;
+      &lt;ContentRoot&gt;Content&lt;/ContentRoot&gt;
+    &lt;/Asset&gt;
+  &lt;/ModInfo&gt;
+&lt;/Mod&gt;</code></pre>
+          </details>
+        </article>
+        <article class="install submission-mail">
+          <h3>Envía el enlace por correo electrónico</h3>
+          <p>Puedes enviar el enlace a la página de la publicación pública a <a href="mailto:fidax@qq.com">fidax@qq.com</a>. Incluye el nombre del mod y la versión de SuAPI de destino para facilitar la revisión. Una vez aprobada la solicitud, el mod se añadirá a la lista del juego.</p>
+        </article>
+      </div>
     </section>
   </main>
 

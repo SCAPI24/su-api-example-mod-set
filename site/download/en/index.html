@@ -57,6 +57,7 @@
         </div>
         <div class="hero-multiplayer">
           <a class="button secondary" href="#multiplayer">Multiplayer <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#submit-mod">Submit a Mod <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art" data-carousel role="region" aria-label="Game screenshots" aria-roledescription="carousel">
@@ -258,6 +259,57 @@
         </aside>
         <button class="sample-link multiplayer-shot" type="button" data-screenshot="../assets/features/multiplayer.webp" disabled aria-haspopup="dialog" aria-controls="preview">View the world selection screen</button>
       </article>
+    </section>
+
+    <section class="wrap section submission" id="submit-mod" aria-labelledby="submit-mod-title">
+      <div class="section-head"><h2 id="submit-mod-title">Submit a Mod</h2></div>
+      <p class="section-intro">Want players to find your mod in the SuAPI mod list? Package it, publish a release, then send us the release link by email.</p>
+      <div class="submission-steps">
+        <article class="install">
+          <h3>Prepare a public release</h3>
+          <p>Publish a release in a public repository and attach the <code>.scmod</code> file. You can use GitHub, Gitee, CNB, or any other hosting platform. Make sure the repository, release, and download are accessible without signing in. The limit is 30 MB (30,000,000 bytes) per package.</p>
+          <p>The release tag must exactly match the target SuAPI version. For <code>0.2.1.2</code>, use <code>0.2.1.2</code> as the tag, without a <code>v</code> prefix. Set <code>APIVersion</code> in the package to the target version too. <code>Version</code> is your mod’s own version and can be different.</p>
+        </article>
+        <article class="install">
+          <h3>Check the .scmod package structure</h3>
+          <p>Create a ZIP archive with the <code>.scmod</code> extension. The entries below should be at the archive root. Do not put them inside an extra folder. Use <code>/</code> as the ZIP path separator.</p>
+          <div class="submission-package">
+            <figure>
+              <figcaption>Example layout</figcaption>
+              <pre><code>ExampleMod.scmod
+├── ModInfo.xml
+├── icon.png
+├── Lib/
+│   └── ExampleMod.dll
+└── Content/</code></pre>
+            </figure>
+            <dl>
+              <dt><code>ModInfo.xml</code></dt><dd>Required at the archive root. <code>Identifier</code> uniquely identifies the mod and must match the main DLL’s base name. Put <code>Version</code> and <code>APIVersion</code> directly under <code>&lt;ModInfo&gt;</code>, outside any <code>&lt;ModVersion&gt;</code> element. Use <code>LocalizedName</code> for display names and <code>ShortCode</code> to enable downloads by short code.</dd>
+              <dt><code>icon.png</code></dt><dd>Optional PNG at the archive root. Its width and height must each be no more than 128 pixels, and the file must not exceed 32 KiB. Without it, the mod uses the default icon.</dd>
+              <dt><code>Lib/</code></dt><dd>Put the main assembly at <code>Lib/&lt;Identifier&gt;.dll</code> and any bundled dependency DLLs directly inside <code>Lib/</code>. Set <code>IsMergeLib=true</code>. Do not use platform subfolders or bundle the game’s DLLs.</dd>
+              <dt><code>Content/</code></dt><dd>Store mod assets here, such as textures, models, and UI XML. Keep the subfolders those assets need and set <code>Asset/ContentRoot</code> to <code>Content</code>. Mods without assets may leave it empty.</dd>
+            </dl>
+          </div>
+          <details class="submission-example">
+            <summary>View an example ModInfo.xml</summary>
+            <pre><code>&lt;Mod&gt;
+  &lt;ModInfo&gt;
+    &lt;Identifier&gt;ExampleMod&lt;/Identifier&gt;
+    &lt;Version&gt;1.0.0&lt;/Version&gt;
+    &lt;APIVersion&gt;0.2.1.2&lt;/APIVersion&gt;
+    &lt;IsMergeLib&gt;true&lt;/IsMergeLib&gt;
+    &lt;Asset&gt;
+      &lt;ContentRoot&gt;Content&lt;/ContentRoot&gt;
+    &lt;/Asset&gt;
+  &lt;/ModInfo&gt;
+&lt;/Mod&gt;</code></pre>
+          </details>
+        </article>
+        <article class="install submission-mail">
+          <h3>Send the release link by email</h3>
+          <p>You can send the URL of the public release page to <a href="mailto:fidax@qq.com">fidax@qq.com</a>. Include the mod name and target SuAPI version to help us check the submission. Once approved, the mod is added to the in-game list.</p>
+        </article>
+      </div>
     </section>
   </main>
 

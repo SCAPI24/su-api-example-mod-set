@@ -57,6 +57,7 @@
         </div>
         <div class="hero-multiplayer">
           <a class="button secondary" href="#multiplayer">多人联机 <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#submit-mod">投稿 Mod <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art" data-carousel role="region" aria-label="游戏界面展示" aria-roledescription="轮播">
@@ -258,6 +259,57 @@
         </aside>
         <button class="sample-link multiplayer-shot" type="button" data-screenshot="assets/features/multiplayer.webp" disabled aria-haspopup="dialog" aria-controls="preview">查看选世界列表截图</button>
       </article>
+    </section>
+
+    <section class="wrap section submission" id="submit-mod" aria-labelledby="submit-mod-title">
+      <div class="section-head"><h2 id="submit-mod-title">投稿 Mod</h2></div>
+      <p class="section-intro">想让玩家在 SuAPI 的游戏内模组列表找到你的 Mod？先打包并发布，再通过邮件提交发行版地址。</p>
+      <div class="submission-steps">
+        <article class="install">
+          <h3>准备公开发行版</h3>
+          <p>在公开仓库中创建发行版，并上传 <code>.scmod</code> 附件。GitHub、Gitee、CNB 等平台均可投稿。请确认仓库和发行版无需登录即可访问，附件可公开下载。单个包不能超过 30 MB（30,000,000 字节）。</p>
+          <p>发行版的 Tag 要与目标 SuAPI 版本完全一致。例如目标是 <code>0.2.1.2</code>，Tag 就填 <code>0.2.1.2</code>，不要加 <code>v</code> 前缀。包内的 <code>APIVersion</code> 也要填写该版本；<code>Version</code> 是你自己的 Mod 版本，两者可以不同。</p>
+        </article>
+        <article class="install">
+          <h3>检查 .scmod 包的结构</h3>
+          <p>用 ZIP 格式打包，扩展名改为 <code>.scmod</code>。打开压缩包就应看到下面这些条目，外面不要再套一层目录。ZIP 路径统一用 <code>/</code>。</p>
+          <div class="submission-package">
+            <figure>
+              <figcaption>示例目录</figcaption>
+              <pre><code>ExampleMod.scmod
+├── ModInfo.xml
+├── icon.png
+├── Lib/
+│   └── ExampleMod.dll
+└── Content/</code></pre>
+            </figure>
+            <dl>
+              <dt><code>ModInfo.xml</code></dt><dd>必填，放在包根目录。<code>Identifier</code> 是 Mod 的唯一标识，须与主 DLL 的文件名对应。<code>Version</code>、<code>APIVersion</code> 直接写在 <code>&lt;ModInfo&gt;</code> 下，不要放进 <code>&lt;ModVersion&gt;</code>。可用 <code>LocalizedName</code> 写显示名，用 <code>ShortCode</code> 提供短码下载。</dd>
+              <dt><code>icon.png</code></dt><dd>可选，放在包根目录。使用 PNG，宽高都不超过 128 像素，文件不超过 32 KiB；不提供时显示默认图标。</dd>
+              <dt><code>Lib/</code></dt><dd>主程序集放在 <code>Lib/&lt;Identifier&gt;.dll</code>，随包发布的依赖 DLL 也直接放在 <code>Lib/</code>。设为 <code>IsMergeLib=true</code>，不要分平台子目录，也不要打入游戏本体的 DLL。</dd>
+              <dt><code>Content/</code></dt><dd>放纹理、模型、界面 XML 等 Mod 资源，保留资源需要的子目录。用 <code>Asset/ContentRoot</code> 指向 <code>Content</code>；没有资源的 Mod 可以留空。</dd>
+            </dl>
+          </div>
+          <details class="submission-example">
+            <summary>查看 ModInfo.xml 示例</summary>
+            <pre><code>&lt;Mod&gt;
+  &lt;ModInfo&gt;
+    &lt;Identifier&gt;ExampleMod&lt;/Identifier&gt;
+    &lt;Version&gt;1.0.0&lt;/Version&gt;
+    &lt;APIVersion&gt;0.2.1.2&lt;/APIVersion&gt;
+    &lt;IsMergeLib&gt;true&lt;/IsMergeLib&gt;
+    &lt;Asset&gt;
+      &lt;ContentRoot&gt;Content&lt;/ContentRoot&gt;
+    &lt;/Asset&gt;
+  &lt;/ModInfo&gt;
+&lt;/Mod&gt;</code></pre>
+          </details>
+        </article>
+        <article class="install submission-mail">
+          <h3>通过邮件提交发行版地址</h3>
+          <p>可以把公开发行版页面的地址发给 <a href="mailto:fidax@qq.com">fidax@qq.com</a>。建议同时写上 Mod 名称和目标 SuAPI 版本，方便核对。通过审核后，Mod 会加入游戏内模组列表。</p>
+        </article>
+      </div>
     </section>
   </main>
 
