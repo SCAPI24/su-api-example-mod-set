@@ -27,7 +27,7 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid #196583; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #196583; outline-offset: 4px; }
 code { font-family: Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
 [id] { scroll-margin-top: 92px; }
 .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
@@ -42,16 +42,64 @@ code { font-family: Consolas, "Liberation Mono", monospace; overflow-wrap: anywh
   color: #fff9e9;
   border-bottom: 4px solid var(--wood-dark);
 }
-.bar-inner, .brand, .topbar nav { display: flex; align-items: center; }
-.bar-inner { justify-content: space-between; gap: 20px; min-height: 65px; }
+.brand, .topbar nav { display: flex; align-items: center; }
+.bar-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 65px;
+}
 .brand { gap: 10px; font-weight: 760; text-decoration: none; white-space: nowrap; line-height: 1.2; }
 .brand img { object-fit: contain; }
 .brand b { color: #e3efb5; }
-.topbar nav { gap: clamp(4px, 2vw, 22px); }
+.topbar nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(4px, 2vw, 22px); }
 .topbar nav a { font-size: 14px; font-weight: 660; padding: 8px 6px; white-space: nowrap; text-decoration: none; }
-.topbar nav .language-switch { padding: 3px 7px; border: 1px solid #be9d73; border-radius: 3px; font-size: .8rem; }
+.language-switch { position: relative; justify-self: end; }
+.language-switch summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1px solid #be9d73;
+  border-radius: 3px;
+  font-size: .85rem;
+  font-weight: 660;
+  list-style: none;
+  cursor: pointer;
+}
+.language-switch summary::-webkit-details-marker { display: none; }
+.language-switch summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.language-switch[open] summary { background: var(--wood-dark); }
+.language-switch ul {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 5px) 0 auto auto;
+  min-width: 140px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #be9d73;
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--wood-dark);
+  list-style: none;
+  box-shadow: 3px 3px var(--shadow);
+}
+.language-switch a { display: block; padding: 7px 10px; border-radius: 2px; text-decoration: none; }
+.language-switch a:hover, .language-switch a[aria-current="page"] { background: #e7edda; color: var(--grass-dark); }
+.language-switch a:focus-visible { outline-color: #196583; outline-offset: -2px; }
 .topbar nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.topbar a:focus-visible { outline-color: #ffda89; }
+.topbar .brand:focus-visible, .topbar nav a:focus-visible, .language-switch summary:focus-visible { outline-color: #ffda89; }
 
 .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 76px); align-items: center; padding-block: clamp(34px, 6vw, 78px); }
 .version-share { display: inline-block; position: relative; margin-bottom: 14px; }
@@ -163,18 +211,21 @@ button.sample-link:disabled { color: var(--muted); text-decoration: none; }
   .hero-art { max-width: 620px; }
   .platforms, .installation, .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 660px) {
+  .bar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; padding-block: 5px; }
+  .topbar nav { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; column-gap: 4px; }
+  .language-switch { grid-area: 1 / 2; }
+  [id] { scroll-margin-top: 104px; }
+}
 @media (max-width: 525px) {
   .wrap { width: calc(100% - 30px); }
-  .bar-inner { min-height: 55px; flex-wrap: wrap; gap: 0 8px; padding-block: 5px; }
   .brand { font-size: .82rem; gap: 5px; }
   .brand img { width: 26px; height: 26px; }
-  .topbar nav { flex-wrap: wrap; gap: 0; }
   .topbar nav a { font-size: .78rem; padding-inline: 4px; }
   .platforms, .installation, .guide { grid-template-columns: 1fr; }
   .section { margin-bottom: 34px; }
   .hero { padding-block: 29px 34px; }
   .footer-inner span { flex: 0 0 100%; }
-  [id] { scroll-margin-top: 87px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }

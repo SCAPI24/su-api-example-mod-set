@@ -89,3 +89,18 @@ document.addEventListener('keydown', (event) => {
 
 qrAvailable.addEventListener('change', syncQrAvailability);
 syncQrAvailability();
+
+const languagePicker = document.querySelector('details.language-switch');
+if (languagePicker) {
+  const languageSummary = languagePicker.querySelector('summary');
+
+  document.addEventListener('click', (event) => {
+    if (languagePicker.open && !languagePicker.contains(event.target)) languagePicker.open = false;
+  });
+  languagePicker.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && languagePicker.open) {
+      languagePicker.open = false;
+      languageSummary.focus();
+    }
+  });
+}
