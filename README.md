@@ -1,3 +1,7 @@
+> **项目已迁移至 CNB**
+>
+> 后续开发和更新请访问 [CNB 仓库](https://cnb.cool/suceru.cb/SC-SPM/SuAPIMod)。本仓库计划在后续归档。
+
 # SuAPI Example Mod Set
 
 Survivalcraft 2 SuAPI Mod 示例集合，演示 SuAPI 接口的各种用法。

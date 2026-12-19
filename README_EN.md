@@ -1,3 +1,7 @@
+> **This project has moved to CNB**
+>
+> Development and updates continue in the [CNB repository](https://cnb.cool/suceru.cb/SC-SPM/SuAPIMod). This repository is scheduled for archival.
+
 # SuAPI Example Mod Set
 
 An example collection of Survivalcraft 2 SuAPI mods. The projects demonstrate how to extend the game through SuAPI without modifying the released game assemblies.
